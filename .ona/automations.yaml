@@ -1,0 +1,16 @@
+tasks:
+  build:
+    name: Build
+    description: Build all native Fabric binaries (peer, orderer, configtxgen, etc.)
+    command: |
+      make native
+
+  test:
+    name: Test
+    description: Run Go unit tests (excluding integration tests)
+    command: |
+      go test -short -count=1 ./common/...
+    triggeredBy:
+      - postDevcontainerStart
+    dependsOn:
+      - build
